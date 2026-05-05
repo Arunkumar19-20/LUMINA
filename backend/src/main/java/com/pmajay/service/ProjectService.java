@@ -55,4 +55,15 @@ public class ProjectService {
     public List<Project> getProjectsByAgency(Long agencyId) {
         return projectRepository.findByAgencyId(agencyId);
     }
+
+    public Project updateProgress(Long id, Integer progress) {
+        Project project = getProjectById(id);
+        project.setProgress(Math.min(100, Math.max(0, progress)));
+        if (progress >= 100) {
+            project.setStatus(Project.Status.COMPLETED);
+        } else if (progress > 0) {
+            project.setStatus(Project.Status.IN_PROGRESS);
+        }
+        return projectRepository.save(project);
+    }
 }

@@ -25,23 +25,72 @@ export default function AuditLog() {
 
   return (
     <div className="space-y-6">
-      <div><h1 className="text-2xl font-bold text-white flex items-center gap-2"><HiOutlineShieldCheck className="text-blue-400" />Audit Log</h1><p className="text-sm text-slate-400 mt-1">{filtered.length} actions recorded</p></div>
-
-      <div className="glass rounded-xl p-4">
-        <div className="relative"><HiOutlineSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} /><input type="text" value={search} onChange={e => setSearch(e.target.value)} className="form-input pl-10" placeholder="Search actions, entities, IPs..." /></div>
+      <div className="flex items-center gap-3 animate-fadeInUp">
+        <div className="w-11 h-11 rounded-xl flex items-center justify-center" style={{ background: 'rgba(6, 182, 212, 0.1)', border: '1px solid rgba(6, 182, 212, 0.15)' }}>
+          <HiOutlineShieldCheck size={20} style={{ color: '#22d3ee' }} />
+        </div>
+        <div>
+          <h1 className="text-2xl font-black text-white">Audit Log</h1>
+          <p className="text-xs font-medium mt-0.5" style={{ color: 'var(--text-muted)' }}>{filtered.length} actions recorded</p>
+        </div>
       </div>
 
-      <div className="glass rounded-xl overflow-hidden">
-        {loading ? <div className="flex justify-center py-20"><div className="w-8 h-8 border-2 border-blue-500/30 border-t-blue-500 rounded-full animate-spin" /></div> :
-        <div className="overflow-x-auto"><table className="data-table"><thead><tr><th>Timestamp</th><th>User ID</th><th>Action</th><th>Entity</th><th>Entity ID</th><th>IP Address</th></tr></thead>
-        <tbody>{filtered.map((log, i) => <tr key={log.id} className="animate-fadeInUp" style={{animationDelay:`${i*0.02}s`}}>
-          <td className="text-slate-300 text-xs">{log.timestamp ? new Date(log.timestamp).toLocaleString() : '—'}</td>
-          <td className="text-white">#{log.userId || '—'}</td>
-          <td><span className={`badge ${log.action?.includes('CREATE')?'badge-completed':log.action?.includes('DELETE')?'badge-delayed':'badge-in-progress'}`}>{log.action}</span></td>
-          <td className="text-slate-300">{log.entityType}</td>
-          <td className="text-slate-400">#{log.entityId || '—'}</td>
-          <td className="text-slate-400 font-mono text-xs">{log.ipAddress}</td>
-        </tr>)}</tbody></table></div>}
+      <div className="glass rounded-2xl p-5 animate-fadeInUp" style={{ animationDelay: '0.1s' }}>
+        <div className="relative">
+          <HiOutlineSearch className="absolute left-3.5 top-1/2 -translate-y-1/2" size={18} style={{ color: 'var(--text-muted)' }} />
+          <input
+            type="text"
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+            className="form-input pl-10"
+            placeholder="Search actions, entities, IPs..."
+          />
+        </div>
+      </div>
+
+      <div className="glass rounded-2xl overflow-hidden animate-fadeInUp" style={{ animationDelay: '0.2s' }}>
+        {loading ? (
+          <div className="flex justify-center py-24">
+            <div className="w-10 h-10 border-2 rounded-full animate-spin" style={{ borderColor: 'rgba(99, 102, 241, 0.15)', borderTopColor: 'var(--primary)' }} />
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>User ID</th>
+                  <th>Action</th>
+                  <th>Entity</th>
+                  <th>Entity ID</th>
+                  <th>IP Address</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filtered.map((log, i) => (
+                  <tr key={log.id} className="animate-fadeInUp" style={{ animationDelay: `${i * 0.02}s` }}>
+                    <td className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                      {log.timestamp ? new Date(log.timestamp).toLocaleString() : '—'}
+                    </td>
+                    <td className="text-white font-semibold">#{log.userId || '—'}</td>
+                    <td>
+                      <span className={`badge ${
+                        log.action?.includes('CREATE') ? 'badge-completed' :
+                        log.action?.includes('DELETE') ? 'badge-delayed' :
+                        'badge-in-progress'
+                      }`}>
+                        {log.action}
+                      </span>
+                    </td>
+                    <td style={{ color: 'var(--text-secondary)' }}>{log.entityType}</td>
+                    <td style={{ color: 'var(--text-muted)' }}>#{log.entityId || '—'}</td>
+                    <td className="font-mono text-xs" style={{ color: 'var(--text-muted)' }}>{log.ipAddress}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
     </div>
   );

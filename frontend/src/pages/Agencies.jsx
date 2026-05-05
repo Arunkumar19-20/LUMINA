@@ -6,6 +6,7 @@ import { toast } from 'react-toastify';
 import {
   HiOutlinePlus, HiOutlineSearch, HiOutlineFilter,
   HiOutlinePencil, HiOutlineTrash, HiOutlinePhone,
+  HiOutlineOfficeBuilding,
 } from 'react-icons/hi';
 
 export default function Agencies() {
@@ -64,12 +65,17 @@ export default function Agencies() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white">Agency Registry</h1>
-          <p className="text-sm text-slate-400 mt-1">
-            {filtered.length} agencies registered across {states.length} states
-          </p>
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-fadeInUp">
+        <div className="flex items-center gap-3">
+          <div className="w-11 h-11 rounded-xl flex items-center justify-center" style={{ background: 'rgba(99, 102, 241, 0.1)', border: '1px solid rgba(99, 102, 241, 0.15)' }}>
+            <HiOutlineOfficeBuilding size={20} style={{ color: 'var(--primary-light)' }} />
+          </div>
+          <div>
+            <h1 className="text-2xl font-black text-white">Agency Registry</h1>
+            <p className="text-xs font-medium mt-0.5" style={{ color: 'var(--text-muted)' }}>
+              {filtered.length} agencies across {states.length} states
+            </p>
+          </div>
         </div>
         {(isCentre() || isState()) && (
           <Link to="/agencies/add" className="btn-primary" id="add-agency-btn">
@@ -80,10 +86,10 @@ export default function Agencies() {
       </div>
 
       {/* Filters */}
-      <div className="glass rounded-xl p-4">
+      <div className="glass rounded-2xl p-5 animate-fadeInUp" style={{ animationDelay: '0.1s' }}>
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <HiOutlineSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+            <HiOutlineSearch className="absolute left-3.5 top-1/2 -translate-y-1/2" size={18} style={{ color: 'var(--text-muted)' }} />
             <input
               type="text"
               value={search}
@@ -121,16 +127,20 @@ export default function Agencies() {
       </div>
 
       {/* Table */}
-      <div className="glass rounded-xl overflow-hidden">
+      <div className="glass rounded-2xl overflow-hidden animate-fadeInUp" style={{ animationDelay: '0.2s' }}>
         {loading ? (
-          <div className="flex items-center justify-center py-20">
-            <div className="w-8 h-8 border-2 border-blue-500/30 border-t-blue-500 rounded-full animate-spin" />
+          <div className="flex items-center justify-center py-24">
+            <div className="relative">
+              <div className="w-10 h-10 border-2 rounded-full animate-spin" style={{ borderColor: 'rgba(99, 102, 241, 0.15)', borderTopColor: 'var(--primary)' }} />
+            </div>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-20 text-slate-400">
-            <HiOutlineFilter size={40} className="mx-auto mb-3 opacity-50" />
-            <p className="text-lg font-medium">No agencies found</p>
-            <p className="text-sm">Try adjusting your search or filters</p>
+          <div className="text-center py-24">
+            <div className="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center" style={{ background: 'rgba(99, 102, 241, 0.06)' }}>
+              <HiOutlineFilter size={28} style={{ color: 'var(--text-muted)' }} />
+            </div>
+            <p className="text-base font-semibold text-white">No agencies found</p>
+            <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>Try adjusting your search or filters</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -152,20 +162,21 @@ export default function Agencies() {
                     <td>
                       <div className="flex items-center gap-3">
                         <div
-                          className="w-9 h-9 rounded-lg flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
+                          className="w-9 h-9 rounded-xl flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
                           style={{
                             background: agency.component === 'ADARSH_GRAM'
                               ? 'var(--gradient-1)'
                               : agency.component === 'GIA'
                               ? 'var(--gradient-3)'
                               : 'var(--gradient-5)',
+                            boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
                           }}
                         >
                           {agency.name?.charAt(0)}
                         </div>
                         <div>
-                          <p className="font-medium text-white">{agency.name}</p>
-                          <p className="text-xs text-slate-400">{agency.type}</p>
+                          <p className="font-semibold text-white text-sm">{agency.name}</p>
+                          <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>{agency.type}</p>
                         </div>
                       </div>
                     </td>
@@ -177,30 +188,36 @@ export default function Agencies() {
                         {agency.component?.replace('_', ' ')}
                       </span>
                     </td>
-                    <td className="text-slate-300">{getStateName(agency.stateId)}</td>
-                    <td className="text-slate-300">{agency.district}</td>
-                    <td className="text-slate-300">{agency.nodalOfficer}</td>
+                    <td style={{ color: 'var(--text-secondary)' }}>{getStateName(agency.stateId)}</td>
+                    <td style={{ color: 'var(--text-secondary)' }}>{agency.district}</td>
+                    <td style={{ color: 'var(--text-secondary)' }}>{agency.nodalOfficer}</td>
                     <td>
-                      <span className="flex items-center gap-1 text-slate-300">
-                        <HiOutlinePhone size={14} className="text-slate-400" />
+                      <span className="flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
+                        <HiOutlinePhone size={13} style={{ color: 'var(--text-muted)' }} />
                         {agency.contact}
                       </span>
                     </td>
                     {(isCentre() || isState()) && (
                       <td>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-1.5">
                           <Link
                             to={`/agencies/edit/${agency.id}`}
-                            className="p-1.5 rounded-lg hover:bg-blue-500/10 text-blue-400 transition-colors"
+                            className="p-2 rounded-lg transition-all duration-200"
+                            style={{ color: 'var(--primary-light)' }}
+                            onMouseEnter={e => e.currentTarget.style.background = 'rgba(99, 102, 241, 0.1)'}
+                            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
                           >
-                            <HiOutlinePencil size={16} />
+                            <HiOutlinePencil size={15} />
                           </Link>
                           {isCentre() && (
                             <button
                               onClick={() => handleDelete(agency.id)}
-                              className="p-1.5 rounded-lg hover:bg-red-500/10 text-red-400 transition-colors"
+                              className="p-2 rounded-lg transition-all duration-200"
+                              style={{ color: '#f87171' }}
+                              onMouseEnter={e => e.currentTarget.style.background = 'rgba(239, 68, 68, 0.1)'}
+                              onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
                             >
-                              <HiOutlineTrash size={16} />
+                              <HiOutlineTrash size={15} />
                             </button>
                           )}
                         </div>

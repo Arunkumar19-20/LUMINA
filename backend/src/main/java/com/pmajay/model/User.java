@@ -32,6 +32,9 @@ public class User {
     @Column(name = "state_id")
     private Long stateId;
 
+    @Column(name = "agency_id")
+    private Long agencyId;
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 

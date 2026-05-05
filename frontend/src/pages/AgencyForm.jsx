@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { agencyAPI, stateAPI } from '../services/api';
 import { toast } from 'react-toastify';
-import { HiOutlineSave, HiOutlineArrowLeft } from 'react-icons/hi';
+import { HiOutlineSave, HiOutlineArrowLeft, HiOutlineOfficeBuilding } from 'react-icons/hi';
 
 export default function AgencyForm() {
   const { id } = useParams();
@@ -79,25 +79,44 @@ export default function AgencyForm() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
-      <div className="flex items-center gap-4">
-        <button onClick={() => navigate('/agencies')} className="btn-secondary px-3 py-2">
+      <div className="flex items-center gap-4 animate-fadeInUp">
+        <button
+          onClick={() => navigate('/agencies')}
+          className="btn-secondary px-3 py-2.5"
+          style={{ borderRadius: '0.875rem' }}
+        >
           <HiOutlineArrowLeft size={18} />
         </button>
-        <div>
-          <h1 className="text-2xl font-bold text-white">
-            {isEdit ? 'Edit Agency' : 'Add New Agency'}
-          </h1>
-          <p className="text-sm text-slate-400 mt-1">
-            {isEdit ? 'Update agency information' : 'Register a new executing agency'}
-          </p>
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'rgba(99, 102, 241, 0.1)' }}>
+            <HiOutlineOfficeBuilding size={18} style={{ color: 'var(--primary-light)' }} />
+          </div>
+          <div>
+            <h1 className="text-2xl font-black text-white">
+              {isEdit ? 'Edit Agency' : 'Add New Agency'}
+            </h1>
+            <p className="text-xs font-medium mt-0.5" style={{ color: 'var(--text-muted)' }}>
+              {isEdit ? 'Update agency information' : 'Register a new executing agency'}
+            </p>
+          </div>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="glass rounded-xl p-6 space-y-5">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="rounded-2xl p-7 space-y-5 animate-fadeInUp"
+        style={{
+          background: 'rgba(17, 24, 39, 0.6)',
+          backdropFilter: 'blur(24px)',
+          border: '1px solid var(--border-light)',
+          boxShadow: 'var(--shadow-xl)',
+          animationDelay: '0.1s',
+        }}
+      >
         {fields.map((field) => (
           <div key={field.name}>
-            <label className="block text-sm font-medium text-slate-300 mb-1.5">
-              {field.label} {field.required && <span className="text-red-400">*</span>}
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-secondary)', letterSpacing: '0.08em' }}>
+              {field.label} {field.required && <span style={{ color: '#f87171' }}>*</span>}
             </label>
             {field.type === 'select' ? (
               <select
@@ -119,13 +138,13 @@ export default function AgencyForm() {
               />
             )}
             {errors[field.name] && (
-              <p className="text-xs text-red-400 mt-1">{errors[field.name].message}</p>
+              <p className="text-xs font-medium mt-1.5" style={{ color: '#f87171' }}>{errors[field.name].message}</p>
             )}
           </div>
         ))}
 
-        <div className="flex gap-3 pt-2">
-          <button type="submit" disabled={loading} className="btn-primary" id="agency-submit">
+        <div className="flex gap-3 pt-3">
+          <button type="submit" disabled={loading} className="btn-primary" id="agency-submit" style={{ borderRadius: '0.875rem' }}>
             {loading ? (
               <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
             ) : (
@@ -133,7 +152,7 @@ export default function AgencyForm() {
             )}
             {isEdit ? 'Update Agency' : 'Create Agency'}
           </button>
-          <button type="button" onClick={() => navigate('/agencies')} className="btn-secondary">
+          <button type="button" onClick={() => navigate('/agencies')} className="btn-secondary" style={{ borderRadius: '0.875rem' }}>
             Cancel
           </button>
         </div>

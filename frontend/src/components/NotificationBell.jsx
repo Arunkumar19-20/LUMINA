@@ -53,55 +53,98 @@ export default function NotificationBell() {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative p-2 rounded-lg hover:bg-white/10 transition-colors"
+        className="relative p-2.5 rounded-xl transition-all duration-300"
+        style={{
+          background: isOpen ? 'rgba(99, 102, 241, 0.1)' : 'rgba(255, 255, 255, 0.03)',
+          border: `1px solid ${isOpen ? 'rgba(99, 102, 241, 0.2)' : 'transparent'}`,
+        }}
         id="notification-bell"
       >
-        <HiOutlineBell size={22} className="text-slate-300" />
+        <HiOutlineBell size={20} style={{ color: isOpen ? 'var(--primary-light)' : 'var(--text-secondary)' }} />
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center font-bold animate-pulse">
+          <span
+            className="absolute -top-0.5 -right-0.5 min-w-[20px] h-5 rounded-full text-white text-[10px] flex items-center justify-center font-bold px-1"
+            style={{
+              background: 'linear-gradient(135deg, #ef4444, #dc2626)',
+              boxShadow: '0 2px 8px rgba(239, 68, 68, 0.4)',
+              animation: 'pulse-glow 2s ease-in-out infinite',
+            }}
+          >
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 max-h-96 overflow-y-auto glass rounded-xl shadow-2xl border border-white/10 z-50 animate-fadeInUp">
-          <div className="px-4 py-3 border-b border-white/10">
-            <h3 className="text-sm font-semibold text-white">Notifications</h3>
-            <p className="text-xs text-slate-400">{unreadCount} unread</p>
+        <div
+          className="absolute right-0 mt-2 w-[340px] max-h-[420px] overflow-hidden rounded-2xl"
+          style={{
+            background: 'rgba(17, 24, 39, 0.95)',
+            backdropFilter: 'blur(32px) saturate(180%)',
+            border: '1px solid var(--border-light)',
+            boxShadow: '0 25px 50px rgba(0,0,0,0.5), 0 0 40px rgba(99, 102, 241, 0.05)',
+            zIndex: 9999,
+            animation: 'fadeInDown 0.25s ease-out',
+          }}
+        >
+          <div className="px-5 py-4 flex items-center justify-between" style={{ borderBottom: '1px solid var(--border)' }}>
+            <div>
+              <h3 className="text-sm font-bold text-white">Notifications</h3>
+              <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>{unreadCount} unread</p>
+            </div>
+            {unreadCount > 0 && (
+              <span
+                className="px-2.5 py-1 rounded-full text-[10px] font-bold"
+                style={{ background: 'rgba(99, 102, 241, 0.1)', color: 'var(--primary-light)', border: '1px solid rgba(99, 102, 241, 0.15)' }}
+              >
+                {unreadCount} NEW
+              </span>
+            )}
           </div>
 
-          {notifications.length === 0 ? (
-            <div className="px-4 py-8 text-center text-slate-400 text-sm">
-              No notifications yet
-            </div>
-          ) : (
-            <div className="divide-y divide-white/5">
-              {notifications.slice(0, 20).map((notification) => (
-                <div
-                  key={notification.id}
-                  className={`px-4 py-3 cursor-pointer hover:bg-white/5 transition-colors ${
-                    !notification.isRead ? 'bg-blue-500/5' : ''
-                  }`}
-                  onClick={() => !notification.isRead && markAsRead(notification.id)}
-                >
-                  <div className="flex items-start gap-2">
-                    {!notification.isRead && (
-                      <div className="w-2 h-2 rounded-full bg-blue-400 mt-1.5 flex-shrink-0" />
-                    )}
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm text-slate-200 leading-snug">
-                        {notification.message}
-                      </p>
-                      <p className="text-xs text-slate-500 mt-1">
-                        {new Date(notification.createdAt).toLocaleString()}
-                      </p>
+          <div className="overflow-y-auto max-h-[340px]">
+            {notifications.length === 0 ? (
+              <div className="px-5 py-12 text-center">
+                <div className="w-12 h-12 rounded-2xl mx-auto mb-3 flex items-center justify-center" style={{ background: 'rgba(99, 102, 241, 0.08)' }}>
+                  <HiOutlineBell size={24} style={{ color: 'var(--text-muted)' }} />
+                </div>
+                <p className="text-sm font-medium" style={{ color: 'var(--text-muted)' }}>No notifications yet</p>
+              </div>
+            ) : (
+              <div>
+                {notifications.slice(0, 20).map((notification) => (
+                  <div
+                    key={notification.id}
+                    className="px-5 py-3.5 cursor-pointer transition-all duration-200"
+                    style={{
+                      borderBottom: '1px solid var(--border)',
+                      background: !notification.isRead ? 'rgba(99, 102, 241, 0.03)' : 'transparent',
+                    }}
+                    onClick={() => !notification.isRead && markAsRead(notification.id)}
+                    onMouseEnter={e => e.currentTarget.style.background = 'rgba(99, 102, 241, 0.06)'}
+                    onMouseLeave={e => e.currentTarget.style.background = !notification.isRead ? 'rgba(99, 102, 241, 0.03)' : 'transparent'}
+                  >
+                    <div className="flex items-start gap-3">
+                      {!notification.isRead && (
+                        <div
+                          className="w-2 h-2 rounded-full mt-1.5 flex-shrink-0"
+                          style={{ background: 'var(--primary)', boxShadow: '0 0 8px var(--primary-glow)' }}
+                        />
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm leading-snug" style={{ color: 'var(--text-primary)' }}>
+                          {notification.message}
+                        </p>
+                        <p className="text-xs mt-1.5" style={{ color: 'var(--text-muted)' }}>
+                          {new Date(notification.createdAt).toLocaleString()}
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
-          )}
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       )}
     </div>

@@ -41,6 +41,7 @@ public class AuthService {
                 .role(user.getRole().name())
                 .userId(user.getId())
                 .stateId(user.getStateId())
+                .agencyId(user.getAgencyId())
                 .build();
     }
 
@@ -68,6 +69,7 @@ public class AuthService {
                 .role(user.getRole().name())
                 .userId(user.getId())
                 .stateId(user.getStateId())
+                .agencyId(user.getAgencyId())
                 .build();
     }
 }

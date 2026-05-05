@@ -23,6 +23,10 @@ public class DataSeeder implements CommandLineRunner {
     @Autowired private AgencyRepository agencyRepository;
     @Autowired private ProjectRepository projectRepository;
     @Autowired private FundTransactionRepository fundTransactionRepository;
+    @Autowired private ApprovalRepository approvalRepository;
+    @Autowired private DocumentRepository documentRepository;
+    @Autowired private ExpenseRepository expenseRepository;
+    @Autowired private ReportRepository reportRepository;
     @Autowired private PasswordEncoder passwordEncoder;
 
     @Override
@@ -64,11 +68,6 @@ public class DataSeeder implements CommandLineRunner {
                 .password(passwordEncoder.encode("state123"))
                 .role(User.Role.STATE).stateId(2L).build());
 
-        userRepository.save(User.builder()
-                .name("Agency Officer AP").email("agency-ap@pmajay.gov.in")
-                .password(passwordEncoder.encode("agency123"))
-                .role(User.Role.AGENCY).stateId(1L).build());
-
         // Seed Agencies
         Agency a1 = agencyRepository.save(Agency.builder()
                 .name("AP Tribal Welfare Agency").type("Government").component(Agency.Component.ADARSH_GRAM)
@@ -89,6 +88,12 @@ public class DataSeeder implements CommandLineRunner {
         Agency a5 = agencyRepository.save(Agency.builder()
                 .name("UP Welfare Society").type("Society").component(Agency.Component.GIA)
                 .district("Lucknow").stateId(13L).nodalOfficer("Shri Vikash Yadav").contact("9876543214").build());
+
+        // Agency user (created after agencies so we can link agencyId)
+        userRepository.save(User.builder()
+                .name("Agency Officer AP").email("agency-ap@pmajay.gov.in")
+                .password(passwordEncoder.encode("agency123"))
+                .role(User.Role.AGENCY).stateId(1L).agencyId(a1.getId()).build());
 
         // Seed Projects
         Project p1 = projectRepository.save(Project.builder()
@@ -157,6 +162,70 @@ public class DataSeeder implements CommandLineRunner {
                 .projectId(p5.getId()).amount(new BigDecimal("1500000.00")).releasedBy(User.Role.CENTRE)
                 .releaseDate(LocalDate.of(2025, 2, 1)).receivedDate(LocalDate.of(2025, 2, 10))
                 .utilizationStatus(FundTransaction.UtilizationStatus.PARTIAL).remarks("Initial grant disbursed").build());
+
+        // Seed Approvals (DPRs)
+        approvalRepository.save(Approval.builder()
+                .title("Hostel Block-C Construction DPR").description("Detailed project report for girls hostel block C")
+                .budget(new BigDecimal("5200000")).component(Agency.Component.HOSTEL).type(Approval.ApprovalType.DPR)
+                .submittedBy(4L).assignedState(1L).agencyName("AP Tribal Welfare Agency").status(Approval.ApprovalStatus.PENDING).build());
+
+        approvalRepository.save(Approval.builder()
+                .title("Village Road & Drainage Work Plan").description("Infrastructure development work plan")
+                .budget(new BigDecimal("2800000")).component(Agency.Component.ADARSH_GRAM).type(Approval.ApprovalType.WORK_PLAN)
+                .submittedBy(4L).assignedState(1L).agencyName("AP Tribal Welfare Agency").status(Approval.ApprovalStatus.PENDING).build());
+
+        approvalRepository.save(Approval.builder()
+                .title("GIA Stipend Distribution Plan").description("Quarterly stipend distribution plan")
+                .budget(new BigDecimal("1800000")).component(Agency.Component.GIA).type(Approval.ApprovalType.DPR)
+                .submittedBy(4L).assignedState(2L).agencyName("Bihar SC/ST Development Corp").status(Approval.ApprovalStatus.APPROVED).build());
+
+        // Seed Documents
+        documentRepository.save(Document.builder()
+                .fileName("site_progress_photo_dec.jpg").fileType(Document.FileType.PHOTO).fileSize("3.2 MB")
+                .projectId(p1.getId()).agencyId(a1.getId()).uploadedBy(4L)
+                .description("Progress photo of site work").status(Document.DocStatus.VERIFIED).build());
+
+        documentRepository.save(Document.builder()
+                .fileName("material_bill_cement.pdf").fileType(Document.FileType.BILL).fileSize("1.1 MB")
+                .projectId(p1.getId()).agencyId(a1.getId()).uploadedBy(4L)
+                .description("Cement purchase bill").status(Document.DocStatus.PENDING).build());
+
+        documentRepository.save(Document.builder()
+                .fileName("inspection_report_nov.pdf").fileType(Document.FileType.INSPECTION).fileSize("2.8 MB")
+                .projectId(p1.getId()).agencyId(a1.getId()).uploadedBy(4L)
+                .description("November inspection report").status(Document.DocStatus.PENDING).build());
+
+        // Seed Expenses
+        expenseRepository.save(Expense.builder()
+                .item("Cement & Sand").amount(new BigDecimal("245000")).category(Expense.Category.MATERIAL)
+                .projectId(p1.getId()).agencyId(a1.getId()).voucherNo("V-1082")
+                .expenseDate(LocalDate.of(2025, 12, 8)).createdBy(4L).build());
+
+        expenseRepository.save(Expense.builder()
+                .item("Labour Wages - Dec Week 1").amount(new BigDecimal("180000")).category(Expense.Category.LABOUR)
+                .projectId(p1.getId()).agencyId(a1.getId()).voucherNo("V-1081")
+                .expenseDate(LocalDate.of(2025, 12, 5)).createdBy(4L).build());
+
+        expenseRepository.save(Expense.builder()
+                .item("Steel TMT Bars").amount(new BigDecimal("312000")).category(Expense.Category.MATERIAL)
+                .projectId(p1.getId()).agencyId(a1.getId()).voucherNo("V-1080")
+                .expenseDate(LocalDate.of(2025, 11, 28)).createdBy(4L).build());
+
+        // Seed Reports
+        reportRepository.save(Report.builder()
+                .title("Q3 2025 Utilization Certificate").reportType(Report.ReportType.UC).quarter("Q3")
+                .amount(new BigDecimal("18000000")).stateId(1L).submittedBy(2L)
+                .remarks("Funds utilized for Adarsh Gram projects").status(Report.ReportStatus.SUBMITTED).build());
+
+        reportRepository.save(Report.builder()
+                .title("Quarterly Progress Report - Q3").reportType(Report.ReportType.QPR).quarter("Q3")
+                .amount(new BigDecimal("9200000")).stateId(2L).submittedBy(3L)
+                .remarks("Bihar state quarterly progress").status(Report.ReportStatus.VERIFIED).build());
+
+        reportRepository.save(Report.builder()
+                .title("Annual Performance Report 2024-25").reportType(Report.ReportType.APR).quarter("")
+                .amount(new BigDecimal("45000000")).stateId(1L).submittedBy(2L)
+                .remarks("Annual consolidated report").status(Report.ReportStatus.SUBMITTED).build());
 
         System.out.println("✅ Sample data seeded successfully!");
     }

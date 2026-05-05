@@ -43,6 +43,9 @@ public class Project {
     @Column(name = "assigned_officer", length = 100)
     private String assignedOfficer;
 
+    @Column(name = "progress")
+    private Integer progress = 0;
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 

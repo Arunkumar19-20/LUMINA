@@ -44,4 +44,19 @@ public class ProjectController {
     public ResponseEntity<List<Project>> getDelayedProjects() {
         return ResponseEntity.ok(projectService.getDelayedProjects());
     }
+
+    @PutMapping("/{id}/progress")
+    public ResponseEntity<Project> updateProgress(@PathVariable Long id, @RequestBody java.util.Map<String, Integer> body) {
+        return ResponseEntity.ok(projectService.updateProgress(id, body.getOrDefault("progress", 0)));
+    }
+
+    @GetMapping("/state/{stateId}")
+    public ResponseEntity<List<Project>> getByState(@PathVariable Long stateId) {
+        return ResponseEntity.ok(projectService.getProjectsByState(stateId));
+    }
+
+    @GetMapping("/agency/{agencyId}")
+    public ResponseEntity<List<Project>> getByAgency(@PathVariable Long agencyId) {
+        return ResponseEntity.ok(projectService.getProjectsByAgency(agencyId));
+    }
 }

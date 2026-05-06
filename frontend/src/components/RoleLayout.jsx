@@ -85,7 +85,7 @@ export default function RoleLayout({ children }) {
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
         style={{
-          background: 'linear-gradient(180deg, rgba(10, 15, 30, 0.95) 0%, rgba(17, 24, 39, 0.95) 100%)',
+          background: 'rgba(255, 255, 255, 0.95)',
           borderRight: '1px solid var(--border)',
           backdropFilter: 'blur(32px)',
         }}
@@ -93,13 +93,13 @@ export default function RoleLayout({ children }) {
         {/* Logo */}
         <div className="flex items-center gap-3 px-5 py-4" style={{ borderBottom: '1px solid var(--border)' }}>
           <div
-            className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-extrabold text-sm relative overflow-hidden"
-            style={{ background: 'var(--gradient-saffron)' }}
+            className="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-sm relative overflow-hidden"
+            style={{ background: 'var(--gradient-saffron)', color: 'white' }}
           >
             <span className="relative z-10">PM</span>
           </div>
           <div className="flex-1 min-w-0">
-            <h1 className="text-white font-extrabold text-sm tracking-wide">PM-AJAY</h1>
+            <h1 className="font-extrabold text-sm tracking-wide" style={{ color: 'var(--text-primary)' }}>PM-AJAY</h1>
             <p className="text-[10px] font-semibold" style={{ color: 'var(--primary-light)' }}>
               {roleLabels[role]} Portal
             </p>
@@ -132,7 +132,7 @@ export default function RoleLayout({ children }) {
                   isActive
                     ? {
                         background: 'var(--gradient-1)',
-                        boxShadow: '0 4px 15px rgba(99, 102, 241, 0.25)',
+                        boxShadow: '0 4px 15px rgba(242, 101, 34, 0.25)',
                         color: 'white',
                       }
                     : { color: 'var(--text-secondary)' }
@@ -148,15 +148,15 @@ export default function RoleLayout({ children }) {
 
         {/* User info */}
         <div className="px-3 py-3" style={{ borderTop: '1px solid var(--border)' }}>
-          <div className="flex items-center gap-2.5 mb-2.5 p-2 rounded-lg" style={{ background: 'rgba(99, 102, 241, 0.04)' }}>
+          <div className="flex items-center gap-2.5 mb-2.5 p-2 rounded-lg" style={{ background: 'rgba(242, 101, 34, 0.06)' }}>
             <div
-              className="w-9 h-9 rounded-lg flex items-center justify-center text-white text-xs font-bold"
-              style={{ background: 'var(--gradient-1)' }}
+              className="w-9 h-9 rounded-lg flex items-center justify-center text-xs font-bold"
+              style={{ background: 'var(--gradient-1)', color: 'white' }}
             >
               {user?.name?.charAt(0) || 'U'}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold text-white truncate">{user?.name}</p>
+              <p className="text-xs font-semibold truncate" style={{ color: 'var(--text-primary)' }}>{user?.name}</p>
               <p className="text-[10px] font-medium" style={{ color: 'var(--primary-light)' }}>{roleLabels[role]}</p>
             </div>
           </div>
@@ -185,7 +185,7 @@ export default function RoleLayout({ children }) {
       <div className="flex-1 flex flex-col min-h-0 relative">
         <header
           className="flex items-center justify-between px-6 py-3 relative flex-shrink-0"
-          style={{ background: '#0a0f1e', borderBottom: '1px solid var(--border)', zIndex: 50 }}
+          style={{ background: 'rgba(255, 255, 255, 0.95)', borderBottom: '1px solid var(--border)', zIndex: 50, backdropFilter: 'blur(16px)' }}
         >
           <div className="flex items-center gap-3">
             <button
@@ -196,7 +196,7 @@ export default function RoleLayout({ children }) {
               <HiOutlineMenu size={20} />
             </button>
             <div>
-              <h2 className="text-base font-bold text-white flex items-center gap-2">
+              <h2 className="text-base font-bold flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
                 {currentPage}
                 <span className="inline-block w-1.5 h-1.5 rounded-full" style={{ background: 'var(--success)', boxShadow: '0 0 6px var(--success-glow)' }} />
               </h2>
@@ -208,12 +208,12 @@ export default function RoleLayout({ children }) {
           <div className="flex items-center gap-2.5">
             <NotificationBell />
             <div className="hidden sm:block w-px h-5" style={{ background: 'var(--border-light)' }} />
-            <div className="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-lg" style={{ background: 'rgba(99, 102, 241, 0.06)', border: '1px solid rgba(99, 102, 241, 0.1)' }}>
-              <div className="w-7 h-7 rounded-md flex items-center justify-center text-white text-[10px] font-bold" style={{ background: 'var(--gradient-1)' }}>
+            <div className="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-lg" style={{ background: 'rgba(242, 101, 34, 0.06)', border: '1px solid rgba(242, 101, 34, 0.1)' }}>
+              <div className="w-7 h-7 rounded-md flex items-center justify-center text-[10px] font-bold" style={{ background: 'var(--gradient-1)', color: 'white' }}>
                 {user?.name?.charAt(0) || 'U'}
               </div>
               <div>
-                <p className="text-[11px] font-semibold text-white">{user?.name}</p>
+                <p className="text-[11px] font-semibold" style={{ color: 'var(--text-primary)' }}>{user?.name}</p>
                 <p className="text-[9px] font-medium" style={{ color: 'var(--primary-light)' }}>{user?.role}</p>
               </div>
             </div>

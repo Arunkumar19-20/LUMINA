@@ -55,8 +55,8 @@ export default function NotificationBell() {
         onClick={() => setIsOpen(!isOpen)}
         className="relative p-2.5 rounded-xl transition-all duration-300"
         style={{
-          background: isOpen ? 'rgba(99, 102, 241, 0.1)' : 'rgba(255, 255, 255, 0.03)',
-          border: `1px solid ${isOpen ? 'rgba(99, 102, 241, 0.2)' : 'transparent'}`,
+          background: isOpen ? 'rgba(242, 101, 34, 0.1)' : 'rgba(0, 0, 0, 0.03)',
+          border: `1px solid ${isOpen ? 'rgba(242, 101, 34, 0.2)' : 'transparent'}`,
         }}
         id="notification-bell"
       >
@@ -79,23 +79,23 @@ export default function NotificationBell() {
         <div
           className="absolute right-0 mt-2 w-[340px] max-h-[420px] overflow-hidden rounded-2xl"
           style={{
-            background: 'rgba(17, 24, 39, 0.95)',
+            background: 'rgba(255, 255, 255, 0.95)',
             backdropFilter: 'blur(32px) saturate(180%)',
-            border: '1px solid var(--border-light)',
-            boxShadow: '0 25px 50px rgba(0,0,0,0.5), 0 0 40px rgba(99, 102, 241, 0.05)',
+            border: '1px solid var(--border)',
+            boxShadow: 'var(--shadow-xl)',
             zIndex: 9999,
             animation: 'fadeInDown 0.25s ease-out',
           }}
         >
           <div className="px-5 py-4 flex items-center justify-between" style={{ borderBottom: '1px solid var(--border)' }}>
             <div>
-              <h3 className="text-sm font-bold text-white">Notifications</h3>
+              <h3 className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>Notifications</h3>
               <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>{unreadCount} unread</p>
             </div>
             {unreadCount > 0 && (
               <span
                 className="px-2.5 py-1 rounded-full text-[10px] font-bold"
-                style={{ background: 'rgba(99, 102, 241, 0.1)', color: 'var(--primary-light)', border: '1px solid rgba(99, 102, 241, 0.15)' }}
+                style={{ background: 'rgba(242, 101, 34, 0.1)', color: 'var(--primary)', border: '1px solid rgba(242, 101, 34, 0.15)' }}
               >
                 {unreadCount} NEW
               </span>
@@ -105,7 +105,7 @@ export default function NotificationBell() {
           <div className="overflow-y-auto max-h-[340px]">
             {notifications.length === 0 ? (
               <div className="px-5 py-12 text-center">
-                <div className="w-12 h-12 rounded-2xl mx-auto mb-3 flex items-center justify-center" style={{ background: 'rgba(99, 102, 241, 0.08)' }}>
+                <div className="w-12 h-12 rounded-2xl mx-auto mb-3 flex items-center justify-center" style={{ background: 'rgba(242, 101, 34, 0.08)' }}>
                   <HiOutlineBell size={24} style={{ color: 'var(--text-muted)' }} />
                 </div>
                 <p className="text-sm font-medium" style={{ color: 'var(--text-muted)' }}>No notifications yet</p>
@@ -118,11 +118,11 @@ export default function NotificationBell() {
                     className="px-5 py-3.5 cursor-pointer transition-all duration-200"
                     style={{
                       borderBottom: '1px solid var(--border)',
-                      background: !notification.isRead ? 'rgba(99, 102, 241, 0.03)' : 'transparent',
+                      background: !notification.isRead ? 'rgba(242, 101, 34, 0.05)' : 'transparent',
                     }}
                     onClick={() => !notification.isRead && markAsRead(notification.id)}
-                    onMouseEnter={e => e.currentTarget.style.background = 'rgba(99, 102, 241, 0.06)'}
-                    onMouseLeave={e => e.currentTarget.style.background = !notification.isRead ? 'rgba(99, 102, 241, 0.03)' : 'transparent'}
+                    onMouseEnter={e => e.currentTarget.style.background = 'rgba(242, 101, 34, 0.08)'}
+                    onMouseLeave={e => e.currentTarget.style.background = !notification.isRead ? 'rgba(242, 101, 34, 0.05)' : 'transparent'}
                   >
                     <div className="flex items-start gap-3">
                       {!notification.isRead && (

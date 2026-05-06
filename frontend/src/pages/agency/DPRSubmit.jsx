@@ -103,7 +103,9 @@ export default function DPRSubmit() {
             {pastDPRs.map(d => (
               <div key={d.id} className="flex items-center justify-between p-3 rounded-xl" style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid var(--border)' }}>
                 <div><p className="text-sm font-semibold text-white">{d.title}</p><p className="text-[10px]" style={{ color: 'var(--text-muted)' }}>{d.submittedAt ? new Date(d.submittedAt).toLocaleDateString() : '—'} {d.budget ? `• ₹${Number(d.budget).toLocaleString()}` : ''}</p></div>
-                <span className={`badge ${d.status === 'APPROVED' ? 'badge-completed' : d.status === 'REJECTED' ? 'badge-delayed' : 'badge-pending'}`}>{d.status}</span>
+                <span className={`badge ${d.status === 'APPROVED' ? 'badge-completed' : d.status === 'REJECTED' ? 'badge-delayed' : d.status === 'PENDING_STATE' || d.status === 'PENDING_CENTRE' ? 'badge-pending' : 'badge-in-progress'}`}>
+                  {d.status === 'PENDING_STATE' ? 'PENDING (STATE)' : d.status === 'PENDING_CENTRE' ? 'PENDING (CENTRE)' : d.status}
+                </span>
               </div>
             ))}
           </div>

@@ -108,7 +108,7 @@ export default function Login() {
     >
       {/* Background effects */}
       <div className="absolute inset-0" style={{
-        background: 'radial-gradient(ellipse 80% 60% at 50% -10%, rgba(99, 102, 241, 0.12) 0%, transparent 60%), radial-gradient(ellipse 60% 40% at 80% 90%, rgba(245, 158, 11, 0.06) 0%, transparent 60%), radial-gradient(ellipse 50% 50% at 10% 70%, rgba(6, 182, 212, 0.05) 0%, transparent 50%)',
+        background: 'radial-gradient(ellipse 80% 60% at 50% -10%, rgba(242, 101, 34, 0.1) 0%, transparent 60%), radial-gradient(ellipse 60% 40% at 80% 90%, rgba(21, 128, 61, 0.05) 0%, transparent 60%), radial-gradient(ellipse 50% 50% at 10% 70%, rgba(3, 105, 161, 0.05) 0%, transparent 50%)',
       }} />
 
       {/* Subtle grid */}
@@ -118,8 +118,8 @@ export default function Login() {
       }} />
 
       {/* Floating accent orbs */}
-      <div className="absolute w-[400px] h-[400px] rounded-full blur-[150px] animate-float" style={{ background: 'rgba(99, 102, 241, 0.08)', top: '-10%', right: '10%' }} />
-      <div className="absolute w-[300px] h-[300px] rounded-full blur-[120px] animate-float" style={{ background: 'rgba(255, 153, 51, 0.06)', bottom: '-5%', left: '15%', animationDelay: '3s' }} />
+      <div className="absolute w-[400px] h-[400px] rounded-full blur-[150px] animate-float" style={{ background: 'rgba(242, 101, 34, 0.08)', top: '-10%', right: '10%' }} />
+      <div className="absolute w-[300px] h-[300px] rounded-full blur-[120px] animate-float" style={{ background: 'rgba(21, 128, 61, 0.06)', bottom: '-5%', left: '15%', animationDelay: '3s' }} />
 
       {/* Main card */}
       <div className="relative z-10 w-full max-w-[460px]">
@@ -132,7 +132,7 @@ export default function Login() {
               boxShadow: '0 12px 40px rgba(255, 153, 51, 0.25)',
             }}
           >
-            <span className="text-white text-3xl font-black relative z-10">PM</span>
+            <span className="text-3xl font-black relative z-10" style={{ color: 'white' }}>PM</span>
             <div
               className="absolute inset-0 rounded-2xl"
               style={{
@@ -140,7 +140,7 @@ export default function Login() {
               }}
             />
           </div>
-          <h1 className="text-3xl font-black text-white tracking-tight">PM-AJAY</h1>
+          <h1 className="text-3xl font-black tracking-tight" style={{ color: 'var(--text-primary)' }}>PM-AJAY</h1>
           <p className="text-sm font-medium mt-1.5" style={{ color: 'var(--text-muted)' }}>
             Digital Coordination Platform
           </p>
@@ -156,15 +156,15 @@ export default function Login() {
         <div
           className="rounded-3xl p-8 animate-fadeInUp"
           style={{
-            background: 'rgba(17, 24, 39, 0.5)',
-            border: '1px solid var(--border-light)',
-            boxShadow: '0 20px 60px rgba(0, 0, 0, 0.4)',
-            backdropFilter: 'blur(40px)',
+            background: 'rgba(255, 255, 255, 0.9)',
+            border: '1px solid var(--border)',
+            boxShadow: 'var(--shadow-xl)',
+            backdropFilter: 'blur(20px)',
             animationDelay: '0.15s',
           }}
         >
           <div className="mb-7">
-            <h2 className="text-xl font-bold text-white">Sign in to your account</h2>
+            <h2 className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>Sign in to your account</h2>
             <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>Enter your credentials below</p>
           </div>
 
@@ -271,7 +271,7 @@ export default function Login() {
                     {demo.icon}
                   </div>
                   <div>
-                    <p className="text-[11px] font-bold text-white leading-tight">{demo.label}</p>
+                    <p className="text-[11px] font-bold leading-tight" style={{ color: 'var(--text-primary)' }}>{demo.label}</p>
                     <p className="text-[9px] mt-0.5" style={{ color: 'var(--text-muted)' }}>{demo.desc}</p>
                   </div>
                 </button>
@@ -292,7 +292,7 @@ export default function Login() {
                 <div className="px-4 pt-3.5 pb-2.5">
                   <div className="flex items-center gap-2 mb-1.5">
                     <span className="text-base">{demoLogins[activeDemoIdx].icon}</span>
-                    <span className="text-[11px] font-bold text-white">{demoLogins[activeDemoIdx].label}</span>
+                    <span className="text-[11px] font-bold" style={{ color: 'var(--text-primary)' }}>{demoLogins[activeDemoIdx].label}</span>
                     <span className="text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full" style={{
                       background: demoLogins[activeDemoIdx].bgActive,
                       color: 'var(--text-secondary)',

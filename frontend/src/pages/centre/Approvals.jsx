@@ -47,7 +47,7 @@ export default function Approvals() {
           </div>
           <div>
             <h1 className="text-xl font-black text-white">Approvals</h1>
-            <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>{items.filter(i => i.status === 'PENDING').length} pending review</p>
+            <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>{items.filter(i => i.status === 'PENDING_CENTRE').length} pending review</p>
           </div>
         </div>
       </div>
@@ -68,7 +68,9 @@ export default function Approvals() {
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1.5">
-                    <span className={`badge ${item.status === 'PENDING' ? 'badge-pending' : item.status === 'APPROVED' ? 'badge-completed' : 'badge-delayed'}`}>{item.status}</span>
+                    <span className={`badge ${item.status === 'PENDING_CENTRE' ? 'badge-pending' : item.status === 'APPROVED' ? 'badge-completed' : item.status === 'REJECTED' ? 'badge-delayed' : 'badge-in-progress'}`}>
+                      {item.status === 'PENDING_CENTRE' ? 'PENDING' : item.status.replace('_', ' ')}
+                    </span>
                     {item.component && <span className="badge badge-in-progress">{item.component.replace('_', ' ')}</span>}
                     {item.type && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded" style={{ background: 'rgba(99,102,241,0.08)', color: 'var(--primary-light)' }}>{item.type}</span>}
                   </div>
@@ -85,7 +87,7 @@ export default function Approvals() {
                     onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
                     <HiOutlineEye size={16} />
                   </button>
-                  {item.status === 'PENDING' && (
+                  {item.status === 'PENDING_CENTRE' && (
                     <>
                       <button onClick={() => handleAction(item.id, 'APPROVED')} className="p-2 rounded-lg transition-colors" style={{ color: '#34d399' }}
                         onMouseEnter={e => e.currentTarget.style.background = 'rgba(16,185,129,0.1)'}
@@ -117,7 +119,7 @@ export default function Approvals() {
                 <div key={l}><p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>{l}</p><p className="text-sm font-semibold text-white">{v || '—'}</p></div>
               ))}
             </div>
-            {viewItem.status === 'PENDING' && (
+            {viewItem.status === 'PENDING_CENTRE' && (
               <div className="flex gap-2">
                 <button onClick={() => handleAction(viewItem.id, 'APPROVED')} className="btn-primary flex-1 justify-center" style={{ borderRadius: '0.75rem', background: 'linear-gradient(135deg, #10b981, #34d399)' }}>✓ Approve</button>
                 <button onClick={() => handleAction(viewItem.id, 'REJECTED')} className="btn-secondary flex-1 justify-center" style={{ borderRadius: '0.75rem', color: '#f87171', borderColor: 'rgba(239,68,68,0.2)' }}>✗ Reject</button>

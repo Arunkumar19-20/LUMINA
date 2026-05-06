@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { documentAPI } from '../../services/api';
 import { toast } from 'react-toastify';
-import { HiOutlineDocumentText, HiOutlineDownload, HiOutlineSearch, HiOutlineCheckCircle } from 'react-icons/hi';
+import { HiOutlineDocumentText, HiOutlineDownload, HiOutlineSearch, HiOutlineCheckCircle, HiOutlineEye, HiOutlineX } from 'react-icons/hi';
 
 const typeIcons = { PHOTO: '📸', BILL: '🧾', VOUCHER: '📄', INSPECTION: '📋' };
 const typeColors = { INSPECTION: 'badge-in-progress', PHOTO: 'badge-completed', BILL: 'badge-pending', VOUCHER: 'badge-delayed' };
@@ -11,6 +11,7 @@ export default function Documents() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [filterType, setFilterType] = useState('ALL');
+  const [selectedDoc, setSelectedDoc] = useState(null);
 
   useEffect(() => { load(); }, []);
 
@@ -84,9 +85,13 @@ export default function Documents() {
                   </div>
                 </div>
                 <div className="flex flex-col gap-1 flex-shrink-0">
+                  <button onClick={() => setSelectedDoc(doc)} className="p-1.5 rounded-lg transition-colors" style={{ color: 'var(--primary)' }} title="View Document"
+                    onMouseEnter={e => e.currentTarget.style.background = 'rgba(242, 101, 34, 0.1)'} onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+                    <HiOutlineEye size={15} />
+                  </button>
                   {doc.status === 'PENDING' && (
-                    <button onClick={() => handleVerify(doc.id)} className="p-1.5 rounded-lg transition-colors" style={{ color: '#34d399' }} title="Verify"
-                      onMouseEnter={e => e.currentTarget.style.background = 'rgba(16,185,129,0.1)'} onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+                    <button onClick={() => handleVerify(doc.id)} className="p-1.5 rounded-lg transition-colors" style={{ color: '#15803d' }} title="Verify"
+                      onMouseEnter={e => e.currentTarget.style.background = 'rgba(21, 128, 61, 0.1)'} onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
                       <HiOutlineCheckCircle size={15} />
                     </button>
                   )}
@@ -94,6 +99,124 @@ export default function Documents() {
               </div>
             </div>
           ))}
+        </div>
+      )}
+      {/* Document Preview Modal */}
+      {selectedDoc && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setSelectedDoc(null)} />
+          <div className="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-scaleIn">
+            {/* Modal Header */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style={{ background: 'rgba(242, 101, 34, 0.1)', border: '1px solid rgba(242, 101, 34, 0.2)' }}>
+                  {typeIcons[selectedDoc.fileType] || '📎'}
+                </div>
+                <div>
+                  <h2 className="text-lg font-bold text-slate-900">{selectedDoc.fileName}</h2>
+                  <p className="text-xs text-slate-500">
+                    {selectedDoc.fileType} • {selectedDoc.fileSize} • Uploaded {new Date(selectedDoc.uploadedAt).toLocaleString()}
+                  </p>
+                </div>
+              </div>
+              <button onClick={() => setSelectedDoc(null)} className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-200 rounded-lg transition-colors">
+                <HiOutlineX size={20} />
+              </button>
+            </div>
+
+            {/* Modal Body - Fake Document Viewer */}
+            <div className="flex-1 bg-slate-100 p-6 overflow-auto flex items-center justify-center relative">
+              {/* Dummy Document Paper */}
+              <div className="w-full max-w-2xl bg-white shadow-md rounded-lg p-10 min-h-[500px]">
+                <div className="border-b-2 border-slate-900 pb-4 mb-8 flex justify-between items-end">
+                  <div>
+                    <h1 className="text-3xl font-black text-slate-900 tracking-tight">PM-AJAY</h1>
+                    <p className="text-sm font-bold text-slate-500 uppercase tracking-widest mt-1">Document Record</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-sm font-bold text-slate-700">ID: DOC-{selectedDoc.id.toString().padStart(6, '0')}</p>
+                    <p className="text-xs text-slate-500 mt-1">Date: {new Date(selectedDoc.uploadedAt).toLocaleDateString()}</p>
+                  </div>
+                </div>
+
+                <div className="space-y-6">
+                  <div>
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Description</p>
+                    <p className="text-slate-800 leading-relaxed bg-slate-50 p-4 rounded-lg border border-slate-100">
+                      {selectedDoc.description || 'No description provided for this document.'}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Attached Media</p>
+                    <div className="w-full h-80 rounded-xl border border-slate-200 overflow-hidden bg-slate-100 flex items-center justify-center">
+                      {selectedDoc.fileData && selectedDoc.fileData.startsWith('data:application/pdf') ? (
+                        <embed src={selectedDoc.fileData} type="application/pdf" className="w-full h-full" />
+                      ) : (
+                        <img 
+                          src={
+                            selectedDoc.fileData ? selectedDoc.fileData :
+                            selectedDoc.fileType === 'PHOTO' ? 'https://images.unsplash.com/photo-1541888087405-eb2f01fbd8f1?auto=format&fit=crop&w=800&q=80' :
+                            selectedDoc.fileType === 'BILL' || selectedDoc.fileType === 'VOUCHER' ? 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80' :
+                            'https://images.unsplash.com/photo-1554469384-e58fac16e23a?auto=format&fit=crop&w=800&q=80'
+                          } 
+                          alt="Document Preview" 
+                          className="w-full h-full object-cover cursor-zoom-in"
+                          onClick={(e) => {
+                            // Simple zoom effect
+                            const isZoomed = e.target.style.objectFit === 'contain';
+                            e.target.style.objectFit = isZoomed ? 'cover' : 'contain';
+                            e.target.style.background = isZoomed ? 'transparent' : '#0f172a';
+                          }}
+                          title="Click to toggle zoom"
+                        />
+                      )}
+                    </div>
+                    <p className="text-[10px] text-slate-400 mt-2 text-center italic">
+                      {selectedDoc.fileData ? '* Showing actual uploaded file.' : '* This is a representative preview of the uploaded document.'}
+                    </p>
+                  </div>
+
+                  <div className="mt-10 pt-6 border-t border-slate-200 flex justify-between items-center">
+                    <div>
+                      <p className="text-xs text-slate-500">Status</p>
+                      <p className={`text-sm font-bold mt-0.5 ${selectedDoc.status === 'VERIFIED' ? 'text-green-600' : 'text-orange-500'}`}>
+                        {selectedDoc.status}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-xs text-slate-500">Authorized Signature</p>
+                      <div className="w-32 h-8 border-b border-slate-400 mt-4 mx-auto opacity-30"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="px-6 py-4 border-t border-slate-200 bg-white flex justify-between items-center">
+              <button onClick={() => setSelectedDoc(null)} className="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
+                Close
+              </button>
+              <div className="flex gap-3">
+                <button className="px-4 py-2 flex items-center gap-2 text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors shadow-sm">
+                  <HiOutlineDownload size={16} /> Download
+                </button>
+                {selectedDoc.status === 'PENDING' && (
+                  <button
+                    onClick={() => {
+                      handleVerify(selectedDoc.id);
+                      setSelectedDoc(prev => ({ ...prev, status: 'VERIFIED' }));
+                    }}
+                    className="px-4 py-2 flex items-center gap-2 text-sm font-bold text-white rounded-lg shadow-sm transition-all"
+                    style={{ background: '#15803d' }}
+                  >
+                    <HiOutlineCheckCircle size={16} /> Verify Document
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </div>

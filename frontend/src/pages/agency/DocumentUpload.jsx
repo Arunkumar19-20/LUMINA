@@ -9,6 +9,7 @@ export default function DocumentUpload() {
   const [docType, setDocType] = useState('PHOTO');
   const [fileName, setFileName] = useState('');
   const [fileSize, setFileSize] = useState('');
+  const [fileData, setFileData] = useState('');
   const [description, setDescription] = useState('');
   const [pastUploads, setPastUploads] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -28,6 +29,12 @@ export default function DocumentUpload() {
     if (file) {
       setFileName(file.name);
       setFileSize(`${(file.size / 1024 / 1024).toFixed(1)} MB`);
+      
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setFileData(reader.result);
+      };
+      reader.readAsDataURL(file);
     }
   };
 
@@ -36,12 +43,12 @@ export default function DocumentUpload() {
     setSubmitting(true);
     try {
       const res = await documentAPI.create({
-        fileName, fileType: docType, fileSize, description,
+        fileName, fileType: docType, fileSize, description, fileData,
         agencyId: user?.agencyId, uploadedBy: user?.userId,
       });
       setPastUploads(prev => [res.data, ...prev]);
       toast.success('Document uploaded!');
-      setFileName(''); setFileSize(''); setDescription('');
+      setFileName(''); setFileSize(''); setDescription(''); setFileData('');
     } catch { toast.error('Upload failed'); }
     finally { setSubmitting(false); }
   };

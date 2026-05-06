@@ -44,7 +44,7 @@ public class Approval {
     private ApprovalType type;
 
     @Enumerated(EnumType.STRING)
-    @Column(columnDefinition = "ENUM('PENDING','APPROVED','REJECTED')")
+    @Column(columnDefinition = "ENUM('PENDING_STATE','PENDING_CENTRE','APPROVED','REJECTED')")
     private ApprovalStatus status;
 
     @Column(name = "submitted_at", updatable = false)
@@ -59,7 +59,8 @@ public class Approval {
     @PrePersist
     protected void onCreate() {
         submittedAt = LocalDateTime.now();
-        if (status == null) status = ApprovalStatus.PENDING;
+        if (status == null)
+            status = ApprovalStatus.PENDING_STATE;
     }
 
     public enum ApprovalType {
@@ -67,6 +68,6 @@ public class Approval {
     }
 
     public enum ApprovalStatus {
-        PENDING, APPROVED, REJECTED
+        PENDING_STATE, PENDING_CENTRE, APPROVED, REJECTED, PENDING
     }
 }

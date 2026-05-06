@@ -44,7 +44,7 @@ export default function Approvals() {
         </div>
         <div>
           <h1 className="text-xl font-black text-white">Approve DPRs & Work Plans</h1>
-          <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>{items.filter(i => i.status === 'PENDING').length} pending from agencies</p>
+          <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>{items.filter(i => i.status === 'PENDING_STATE').length} pending from agencies</p>
         </div>
       </div>
 
@@ -64,7 +64,9 @@ export default function Approvals() {
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1.5">
-                    <span className={`badge ${item.status === 'PENDING' ? 'badge-pending' : item.status === 'APPROVED' ? 'badge-completed' : 'badge-delayed'}`}>{item.status}</span>
+                    <span className={`badge ${item.status === 'PENDING_STATE' ? 'badge-pending' : item.status === 'APPROVED' ? 'badge-completed' : item.status === 'REJECTED' ? 'badge-delayed' : 'badge-in-progress'}`}>
+                      {item.status === 'PENDING_STATE' ? 'PENDING' : item.status.replace('_', ' ')}
+                    </span>
                     {item.component && <span className="badge badge-in-progress">{item.component.replace('_', ' ')}</span>}
                   </div>
                   <h3 className="text-sm font-bold text-white mb-1">{item.title}</h3>
@@ -75,7 +77,7 @@ export default function Approvals() {
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  {item.status === 'PENDING' && (
+                  {item.status === 'PENDING_STATE' && (
                     <>
                       <button onClick={() => handleAction(item.id, 'APPROVED')} className="p-2 rounded-lg transition-colors" style={{ color: '#34d399' }}
                         onMouseEnter={e => e.currentTarget.style.background = 'rgba(16,185,129,0.1)'} onMouseLeave={e => e.currentTarget.style.background = 'transparent'}><HiOutlineCheckCircle size={16} /></button>

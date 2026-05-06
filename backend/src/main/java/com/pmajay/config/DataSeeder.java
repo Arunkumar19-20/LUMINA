@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -28,9 +29,34 @@ public class DataSeeder implements CommandLineRunner {
     @Autowired private ExpenseRepository expenseRepository;
     @Autowired private ReportRepository reportRepository;
     @Autowired private PasswordEncoder passwordEncoder;
+    @Autowired private JdbcTemplate jdbcTemplate;
 
     @Override
     public void run(String... args) {
+        // Migration for old status values
+        try {
+            // Safely alter ENUM: first add new values alongside old ones
+            jdbcTemplate.execute("ALTER TABLE approvals MODIFY COLUMN status ENUM('PENDING', 'PENDING_STATE', 'PENDING_CENTRE', 'APPROVED', 'REJECTED')");
+            // Update the rows
+            jdbcTemplate.execute("UPDATE approvals SET status = 'PENDING_STATE' WHERE status = 'PENDING'");
+            // Then restrict ENUM to only the new values
+            jdbcTemplate.execute("ALTER TABLE approvals MODIFY COLUMN status ENUM('PENDING_STATE', 'PENDING_CENTRE', 'APPROVED', 'REJECTED')");
+        } catch (Exception e) {
+            System.out.println("⚠️ Migration notice: " + e.getMessage());
+        }
+
+        // Ensure missing agency users are created for testing
+        if (userRepository.findByEmail("agency-bihar@pmajay.gov.in").isEmpty() && agencyRepository.count() > 0) {
+            System.out.println("Seeding additional agency users...");
+            List<Agency> agencies = agencyRepository.findAll();
+            if (agencies.size() >= 5) {
+                userRepository.save(User.builder().name("Agency Officer Bihar").email("agency-bihar@pmajay.gov.in").password(passwordEncoder.encode("agency123")).role(User.Role.AGENCY).stateId(2L).agencyId(agencies.get(1).getId()).build());
+                userRepository.save(User.builder().name("Agency Officer Gujarat").email("agency-gujarat@pmajay.gov.in").password(passwordEncoder.encode("agency123")).role(User.Role.AGENCY).stateId(4L).agencyId(agencies.get(2).getId()).build());
+                userRepository.save(User.builder().name("Agency Officer Maharashtra").email("agency-mh@pmajay.gov.in").password(passwordEncoder.encode("agency123")).role(User.Role.AGENCY).stateId(8L).agencyId(agencies.get(3).getId()).build());
+                userRepository.save(User.builder().name("Agency Officer UP").email("agency-up@pmajay.gov.in").password(passwordEncoder.encode("agency123")).role(User.Role.AGENCY).stateId(13L).agencyId(agencies.get(4).getId()).build());
+            }
+        }
+
         if (stateRepository.count() > 0) return; // Already seeded
 
         // Seed States
@@ -89,11 +115,31 @@ public class DataSeeder implements CommandLineRunner {
                 .name("UP Welfare Society").type("Society").component(Agency.Component.GIA)
                 .district("Lucknow").stateId(13L).nodalOfficer("Shri Vikash Yadav").contact("9876543214").build());
 
-        // Agency user (created after agencies so we can link agencyId)
+        // Agency users (created after agencies so we can link agencyId)
         userRepository.save(User.builder()
                 .name("Agency Officer AP").email("agency-ap@pmajay.gov.in")
                 .password(passwordEncoder.encode("agency123"))
                 .role(User.Role.AGENCY).stateId(1L).agencyId(a1.getId()).build());
+
+        userRepository.save(User.builder()
+                .name("Agency Officer Bihar").email("agency-bihar@pmajay.gov.in")
+                .password(passwordEncoder.encode("agency123"))
+                .role(User.Role.AGENCY).stateId(2L).agencyId(a2.getId()).build());
+
+        userRepository.save(User.builder()
+                .name("Agency Officer Gujarat").email("agency-gujarat@pmajay.gov.in")
+                .password(passwordEncoder.encode("agency123"))
+                .role(User.Role.AGENCY).stateId(4L).agencyId(a3.getId()).build());
+
+        userRepository.save(User.builder()
+                .name("Agency Officer Maharashtra").email("agency-mh@pmajay.gov.in")
+                .password(passwordEncoder.encode("agency123"))
+                .role(User.Role.AGENCY).stateId(8L).agencyId(a4.getId()).build());
+
+        userRepository.save(User.builder()
+                .name("Agency Officer UP").email("agency-up@pmajay.gov.in")
+                .password(passwordEncoder.encode("agency123"))
+                .role(User.Role.AGENCY).stateId(13L).agencyId(a5.getId()).build());
 
         // Seed Projects
         Project p1 = projectRepository.save(Project.builder()
@@ -167,12 +213,12 @@ public class DataSeeder implements CommandLineRunner {
         approvalRepository.save(Approval.builder()
                 .title("Hostel Block-C Construction DPR").description("Detailed project report for girls hostel block C")
                 .budget(new BigDecimal("5200000")).component(Agency.Component.HOSTEL).type(Approval.ApprovalType.DPR)
-                .submittedBy(4L).assignedState(1L).agencyName("AP Tribal Welfare Agency").status(Approval.ApprovalStatus.PENDING).build());
+                .submittedBy(4L).assignedState(1L).agencyName("AP Tribal Welfare Agency").status(Approval.ApprovalStatus.PENDING_STATE).build());
 
         approvalRepository.save(Approval.builder()
                 .title("Village Road & Drainage Work Plan").description("Infrastructure development work plan")
                 .budget(new BigDecimal("2800000")).component(Agency.Component.ADARSH_GRAM).type(Approval.ApprovalType.WORK_PLAN)
-                .submittedBy(4L).assignedState(1L).agencyName("AP Tribal Welfare Agency").status(Approval.ApprovalStatus.PENDING).build());
+                .submittedBy(4L).assignedState(1L).agencyName("AP Tribal Welfare Agency").status(Approval.ApprovalStatus.PENDING_STATE).build());
 
         approvalRepository.save(Approval.builder()
                 .title("GIA Stipend Distribution Plan").description("Quarterly stipend distribution plan")

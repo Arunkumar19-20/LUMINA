@@ -38,6 +38,9 @@ public class Document {
     @Column(columnDefinition = "TEXT")
     private String description;
 
+    @Column(name = "file_data", columnDefinition = "LONGTEXT")
+    private String fileData;
+
     @Enumerated(EnumType.STRING)
     @Column(columnDefinition = "ENUM('PENDING','VERIFIED')")
     private DocStatus status;
